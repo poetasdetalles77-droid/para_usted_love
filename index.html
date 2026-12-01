@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mariposas 🏍️💗</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+   
+    #mariposaMusica {
+      display: inline-block;
+      position: relative;
+      z-index: 10001;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.3s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #mariposaMusica:hover {
+      transform: scale(1.3) rotate(-10deg);
+    }
+
+  
+    #carta {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(20, 5, 30, 0.82);
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+
+    #carta.abierta {
+      display: flex;
+    }
+
+  
+    .carta-contenido {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 35px 24px;
+      border: 3px solid #f3b5d5;
+      border-radius: 22px;
+      background: #fff8fc;
+      color: #653452;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255, 150, 210, 0.45);
+      animation: aparecerCarta 0.45s ease;
+    }
+
+    .carta-contenido h2 {
+      color: #d63384;
+      font-size: 23px;
+      margin: 18px 0;
+    }
+
+    .carta-contenido p {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .adornos-carta {
+      font-size: 27px;
+      margin: 10px 0;
+    }
+
+    
+    #cerrarCarta {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      border: none;
+      border-radius: 50%;
+      background: #f8d7e8;
+      color: #8e245c;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    @keyframes aparecerCarta {
+      from {
+        opacity: 0;
+        transform: scale(0.75) translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .carta-contenido {
+        max-width: 340px;
+        padding: 32px 20px;
+      }
+
+      .carta-contenido h2 {
+        font-size: 21px;
+      }
+
+      .carta-contenido p {
+        font-size: 15px;
+      }
+    }
+    /* FONDO DE NUBES */
+.cielo-nubes {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Forma de las nubes */
+.nube {
+  position: absolute;
+  width: 150px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50px;
+  filter: blur(2px);
+  opacity: 0.75;
+  animation: moverNubes linear infinite;
+}
+
+.nube::before,
+.nube::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+}
+
+.nube::before {
+  width: 65px;
+  height: 65px;
+  top: -30px;
+  left: 25px;
+}
+
+.nube::after {
+  width: 85px;
+  height: 85px;
+  top: -40px;
+  right: 20px;
+}
+
+/* Posiciones y velocidades */
+.nube1 {
+  top: 12%;
+  left: -200px;
+  animation-duration: 55s;
+}
+
+.nube2 {
+  top: 30%;
+  left: -300px;
+  transform: scale(1.3);
+  animation-duration: 75s;
+  animation-delay: -20s;
+}
+
+.nube3 {
+  top: 52%;
+  left: -250px;
+  transform: scale(0.8);
+  animation-duration: 65s;
+  animation-delay: -35s;
+}
+
+.nube4 {
+  top: 70%;
+  left: -200px;
+  transform: scale(1.5);
+  animation-duration: 90s;
+  animation-delay: -15s;
+}
+
+.nube5 {
+  top: 85%;
+  left: -300px;
+  transform: scale(0.7);
+  animation-duration: 70s;
+  animation-delay: -40s;
+}
+
+.nube6 {
+  top: 5%;
+  left: -250px;
+  transform: scale(0.9);
+  animation-duration: 80s;
+  animation-delay: -50s;
+}
+
+/* Movimiento de las nubes */
+@keyframes moverNubes {
+  from {
+    margin-left: 0;
+  }
+
+  to {
+    margin-left: calc(100vw + 400px);
+  }
+}
+/* ORGANIZACIÓN DE LOS TÍTULOS */
+#hero {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TÍTULO PRINCIPAL */
+.titulo-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* MARIPOSAS */
+.titulo-mariposas {
+    display: block;
+    font-size: clamp(38px, 9vw, 65px);
+    margin: 0;
+}
+
+/* FELIZ CUMPLEAÑOS */
+.titulo-feliz {
+    display: block;
+    font-size: clamp(30px, 7vw, 50px);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* INDICACIONES */
+.instruccion {
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.instruccion-secundaria {
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+/* MARIPOSA */
+#mariposaMusica {
+    display: block;
+    font-size: 65px;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+  </style>
+</head>
+
+<body>
+
+
+  <div id="app">
+    <!-- Nubes animadas -->
+<div class="cielo-nubes" aria-hidden="true">
+  <span class="nube nube1"></span>
+  <span class="nube nube2"></span>
+  <span class="nube nube3"></span>
+  <span class="nube nube4"></span>
+  <span class="nube nube5"></span>
+  <span class="nube nube6"></span>
+</div>
+  <div id="hero">
+
+    <h1 class="titulo-principal">
+        <span id="mariposaMusica"
+              role="button"
+              tabindex="0"
+              aria-label="Abrir carta y reproducir música">
+              🏍️
+        </span>
+
+       Moto
+<br>
+
+    </h1>
+<br>
+    <p class="instruccion">
+        Toque la moto para abrir su cartita 💌
+    </p>
+
+    <p class="instruccion-secundaria">
+        Arrastra, haz zoom y desliza para explorar
+    </p>
+
+</div>
+
+
+  <div id="carta" role="dialog" aria-modal="true"
+       aria-labelledby="tituloCarta">
+
+    <div class="carta-contenido">
+
+      <button id="cerrarCarta" aria-label="Cerrar carta">✖</button>
+
+      <div class="adornos-carta">❤️🏍️🔥</div>
+
+      <h2 id="tituloCarta">Mi gran amor</h2>
+     <img src="hola.jpg" alt="Moto" width="200">
+      <p>Hoy quiero aprovechar este día tan especial, el Día del Biker, 
+para felicitarte con todo mi alma. Sé que andar en moto no es 
+solo un pasatiempo para ti, es una pasión que llevas muy dentro 
+de tu corazón, esa que te hace sonreír apenas escuchas el sonido 
+de tu motor, esa que te llena de alegría al salir a recorrer los 
+caminos, sintiendo el viento en tu cara y la libertad en cada kilómetro que avanzas.
+ 
+Admiro muchísimo tu espíritu aventurero, esa valentía que tienes 
+para salir a conocer nuevos lugares, compartir rutas con tus amigos 
+bikers y disfrutar cada momento sobre dos ruedas. Me encanta ver lo 
+feliz que eres cuando regresas de tus salidas, contándome todas las 
+cosas que viste en el camino, y aunque a veces me da un poquito de
+miedo por tu seguridad, siempre te apoyo en todo lo que te hace feliz, 
+porque verte bien a ti me hace bien a mí también.
+ 
+Siempre te pido, mi vida, que nunca te olvides de ponerte todo 
+tu equipo de protección, que manejes con mucha calma y prudencia, 
+respetando cada señal en la carretera, porque yo te espero siempre 
+aquí, con los brazos abiertos, ansiosa por que llegues sano y salvo 
+a casa. Tú eres lo más valioso que tengo en mi vida, y no me imagino mi mundo sin ti.
+ 
+Feliz Día del Biker, mi piloto favorito. Que tengas muchísimas rutas 
+hermosas, caminos tranquilos, muchos kilómetros felices y que sigas 
+cumpliendo todos esos sueños que tienes junto a tu moto. Gracias
+ por ser mi compañero, mi amor, mi persona favorita para construir 
+ toda una vida juntos. Te amo infinitamente, hoy y siempre. ❤️🏍️🔥
+      </p>
+       <video
+    class="video-bg"
+    width="300"
+    height="260"
+    autoplay
+    muted
+    loop
+    playsinline
+    controls
+    onplay="document.getElementById('bg-audio').play()">
+    
+    <source src="video.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5
+  </video>
+
+      <div class="adornos-carta">
+        Con mucho cariño love 💌
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <audio id="musica" loop preload="auto">
+    <source src="musicas.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+ 
+  <script type="module" src="./script.js"></script>
+
+  
+  <script>
+    (() => {
+      const mariposa = document.getElementById("mariposaMusica");
+      const musica = document.getElementById("musica");
+      const carta = document.getElementById("carta");
+      const cerrar = document.getElementById("cerrarCarta");
+
+      function abrirDetalle(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+
+        carta.classList.add("abierta");
+
+        
+        if (musica.paused) {
+          musica.play().catch((error) => {
+            console.error("No se pudo reproducir la música:", error);
+          });
+        }
+      }
+
+      function cerrarDetalle() {
+        carta.classList.remove("abierta");
+      }
+
+      mariposa.addEventListener("click", abrirDetalle);
+
+      mariposa.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          abrirDetalle(event);
+        }
+      });
+
+      cerrar.addEventListener("click", cerrarDetalle);
+
+      carta.addEventListener("click", (event) => {
+        if (event.target === carta) {
+          cerrarDetalle();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          cerrarDetalle();
+        }
+      });
+    })();
+    function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+
+  corazon.innerHTML = "❤️‍🩹";
+
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.bottom = "0px";
+
+  document.body.appendChild(corazon);
+
+  setTimeout(() => corazon.remove(), 4000);
+}
+    
+  </script>
+
+</body>
+
+</html>
